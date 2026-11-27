@@ -47,3 +47,47 @@ Suara synth WebAudio, tanpa file/network. Semua file statis offline.
   0 hit, 13 jagung + 7 emas) -> P jeda/resume -> PLAYTEST OK.
 - 09:5x WIB: main.ts 2x -> out/ == out2/ byte-identik (15 file,
   DETERMINISTIK, 644K, dossier 352.853 byte).
+- 09:5x WIB: repo https://github.com/epanpai/turkey-run-game-01
+  dibuat (PUBLIC, dibuat 02:5x UTC setelah buka 02:00 UTC), commit
+  e65476ae2c45940d808e557ee944d7368bea86f5 push ke main (21 file;
+  keypair/token TIDAK ter-commit).
+- 09:5x WIB: kuota dicek: can_submit TRUE (day cap 6, tersisa 6;
+  entries_made 0; hard limit 40/40; blind round slot tersedia sampai
+  21:00 WIB 27 Nov).
+- 09:5x WIB: bundle v1 dibuat (transcripts-v1.tar.gz, 219.023 byte,
+  sha256 74e9e6f807b120246c81c4e805299f4117a35c164ef5fca3d9aedd01c3cd699d):
+  1 sesi builder saja (--no-discover --no-family --session <file sesi ini>),
+  prompt-file turkey-run-game-01-prompt.txt (origin scheduled,
+  via cron makefun-bounty-screening), --mcp none, --harness Muse
+  --harness-version muse-app --provider meta --model muse-spark-1.3
+  --effort default; system prompt dari ~/workspace/system/system_prompt.md;
+  instruction files collected (AGENTS.md). 84 turn, 331 baris.
+- 09:5x WIB: check kit v1: 13 PASSED, 1 FAILED, 6 skipped, 5 dicek saat
+  submit. thinking_reproduces LOLOS 99,4% authored (1173/1180 baris;
+  main.ts 9 baris authored); thinking_in_window LOLOS (201 timestamp
+  dalam jendela); thinking_revised LOLOS (world.js dari 10 pesan);
+  thinking_turns 56; transcripts_run_record LOLOS; thinking_own_work
+  LOLOS (0 baris dari entry lain/download). Satu-satunya FAIL:
+  thinking_priced — 0 usage rows (row usage Muse ditulis hanya saat run
+  subagent ini SELESAI — pola sama seperti best-cooking-game; muse.db
+  SELECT untuk agent_id a6ddd852-9f64-4414-8ad9-d99ae1ae1aae mengembalikan
+  0 baris saat dicek 09:5x WIB).
+- TIDAK submit dari run ini: entry tanpa usage akan ditolak transcript
+  gate dan membuang jatah + slot blind round.
+- TINDAK LANJUT (koordinator, setelah run ini selesai): (1) muse.db
+  SELECT usage untuk agent_id a6ddd852-9f64-4414-8ad9-d99ae1ae1aae
+  (query persis di `bundle --help` bagian --muse-usage) -> file
+  ~/workspace/makefun/submit/turkey-run-game-01-muse-usage.jsonl
+  (satu objek JSON per baris, apa adanya); (2) bundle ulang dengan flag
+  SAMA seperti v1 + --muse-usage <file> ->
+  ~/workspace/makefun/submit/turkey-run-game-01-transcripts-v2.tar.gz;
+  (3) check ulang sampai lolos (harapan 14 pass / 0 fail); (4) submit:
+  node cli/makefun.mjs submit --competition turkey-run-game-01
+  --repo-url https://github.com/epanpai/turkey-run-game-01
+  --commit e65476ae2c45940d808e557ee944d7368bea86f5 --title
+  "Turkey Run: The Great Thanksgiving Escape" --bundle
+  <transcripts-v2.tar.gz> --keypair ~/workspace/makefun/makefun-keypair.json
+  (MAKEFUN_API_KEY dari connect-token.json); simpan receipt di
+  ~/workspace/makefun/submit/receipt-<submission-id>.json (mode 600).
+  Deadline submit: 29 Nov 2026 09:00 WIB; blind round 1 cutoff
+  27 Nov 2026 21:00 WIB.
