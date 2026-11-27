@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turkey Run — The Great Thanksgiving Escape</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #2a1608; height: 100%; }
+  body { display: flex; align-items: center; justify-content: center; font-family: Georgia, serif; }
+  #wrap { width: min(1280px, 100vw); }
+  canvas { display: block; width: 100%; height: auto; background: #f7c873; cursor: pointer; }
+  #hint { color: #e8b98a; text-align: center; font-size: 14px; padding: 8px 0 0; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div id="hint">SPACE / ↑ / click — jump &nbsp;·&nbsp; ↓ — duck &amp; hide in the hay &nbsp;·&nbsp; P — pause &nbsp;·&nbsp; M — mute</div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
